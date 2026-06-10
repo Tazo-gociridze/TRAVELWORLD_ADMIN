@@ -4,7 +4,8 @@ import type { UploadChangeParam, UploadFile } from "antd/es/upload/interface";
 import { Form, message } from "antd";
 import dayjs from "dayjs";
 import { TourFormProps } from "..";
-import { TourData } from "../../../types/Tour/index.types";
+import { TourData } from "../../../../../types/Tour/index.types";
+
 
 const useTourFormLogic = ({ onSubmit, initialValues }: TourFormProps) => {
   const [form] = Form.useForm<TourData>();
