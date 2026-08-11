@@ -13,20 +13,50 @@ interface TourListProps {
 const TourList: React.FC<TourListProps> = React.memo(
   ({ tours, onEdit, onDelete, loading }) => {
 
-    console.log(tours)
     const columns: ColumnsType<TourData> = [
       {
         title: "Title",
         dataIndex: "title",
         key: "title",
         width: 150,
+        render: (text) => {
+          // Если это объект, достаем грузинский язык (ka)
+          if (typeof text === 'object' && text !== null) {
+            const val = text as Record<string, string>;
+            if (Object.keys(val).length === 0) return "Без названия";
+            
+            // Приоритет отдаем 'ka', если его нет - ищем другие ключи
+            return val.ka || val.ru || val.en || "Без названия"; 
+          }
+          return text || "Без названия"; // Для строк, null или undefined
+        },
       },
       {
         title: "Description",
         dataIndex: "description",
         key: "description",
-        render: (text) => <div className="line-clamp-4 text-wrap">{text}</div>,
         responsive: ["md"],
+        render: (text) => {
+          let content = "";
+
+          // Обработка данных
+          if (typeof text === 'object' && text !== null) {
+            const val = text as Record<string, string>;
+            if (Object.keys(val).length === 0) {
+              content = "—"; 
+            } else {
+              // Приоритет отдаем 'ka'
+              content = val.ka || val.ru || val.en || "—"; 
+            }
+          } else if (!text) {
+            content = "—"; // Для null, undefined, ""
+          } else {
+            content = String(text); // Для нормального текста
+          }
+
+          // Отображение
+          return <div className="line-clamp-4 text-wrap">{content}</div>;
+        },
       },
       {
         title: "Price",
@@ -34,29 +64,32 @@ const TourList: React.FC<TourListProps> = React.memo(
         key: "price",
         width: 100,
         responsive: ["lg"],
+        render: (price) => typeof price === "object" ? JSON.stringify(price) : price,
       },
       {
         title: "Start Date",
         dataIndex: "start_date",
         key: "start_date",
-        render: (date: Date | null | undefined) => {
-          if (date instanceof Date) {
-            return date.toLocaleDateString();
-          }
-          return "N/A";
+        render: (date: string | Date | null | undefined) => {
+          if (!date) return "N/A";
+          const parsedDate = new Date(date);
+          return !isNaN(parsedDate.getTime())
+            ? parsedDate.toLocaleDateString()
+            : "N/A";
         },
       },
       {
         title: "End Date",
         dataIndex: "end_date",
         key: "end_date",
-        render: (date: Date | null | undefined) => {
-          if (date instanceof Date) {
-            return date.toLocaleDateString();
-          }
-          return "N/A";
-        },
         responsive: ["md"],
+        render: (date: string | Date | null | undefined) => {
+          if (!date) return "N/A";
+          const parsedDate = new Date(date);
+          return !isNaN(parsedDate.getTime())
+            ? parsedDate.toLocaleDateString()
+            : "N/A";
+        },
       },
       {
         title: "Action",
@@ -89,7 +122,7 @@ const TourList: React.FC<TourListProps> = React.memo(
         />
       </Spin>
     );
-  },
+  }
 );
 
 export default TourList;

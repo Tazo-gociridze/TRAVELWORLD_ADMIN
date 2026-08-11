@@ -12,20 +12,25 @@ const App: React.FC = () => {
     token: { colorBgContainer },
   } = theme.useToken();
 
+  // Обновленные стили для кнопок: строгие, официальные и четкие
   const baseTab =
-    "flex items-center gap-1.5 px-5 py-2 rounded-xl text-sm font-medium transition-all duration-150 no-underline";
-  const activeTab = "bg-white text-blue-700 shadow-sm ring-1 ring-black/[0.06]";
-  const inactiveTab = "text-gray-500 hover:text-gray-800";
+    "flex items-center gap-2 px-6 py-2.5 rounded-md text-sm font-medium transition-all duration-150 no-underline select-none border";
+  
+  const activeTab = 
+    "bg-white text-blue-600 shadow-sm border-gray-200";
+    
+  const inactiveTab = 
+    "text-gray-500 hover:text-gray-800 hover:bg-gray-200/50 border-transparent";
 
   return (
     <Layout style={{ minHeight: "100vh", backgroundColor: "#f5f7fa" }}>
       <Layout style={{ backgroundColor: "transparent" }}>
 
         <Header
-          className="flex items-center justify-between px-6 border-b border-gray-200/80"
-          style={{ background: colorBgContainer, height: "64px" }}
+          className="flex items-center justify-between px-8 border-b border-gray-200/80 shadow-sm"
+          style={{ background: colorBgContainer, height: "72px" }}
         >
-          {/* Логотип */}
+          {/* Логотип (остался изначальным) */}
           <div className="flex items-center gap-2">
             <div className="w-2 h-2 rounded-full bg-blue-600" />
             <span className="text-base font-semibold tracking-widest text-gray-800">
@@ -33,16 +38,16 @@ const App: React.FC = () => {
             </span>
           </div>
 
-          {/* Навигация — сегментированный контрол */}
-          <nav className="flex gap-x-3 bg-gray-100 rounded-2xl p-3">
+          {/* Практичная и официальная навигация */}
+          <nav className="flex items-center gap-1 bg-gray-100/80 rounded-lg p-1 border border-gray-200/60">
             <NavLink
               to="/tours"
               className={({ isActive }) =>
                 `${baseTab} ${isActive ? activeTab : inactiveTab}`
               }
             >
-              <Plane size={15} strokeWidth={2} />
-              ტურები
+              <Plane size={16} strokeWidth={2} />
+              საერთაშორისო ტურები
             </NavLink>
             <NavLink
               to="/domestic-tours"
@@ -50,10 +55,13 @@ const App: React.FC = () => {
                 `${baseTab} ${isActive ? activeTab : inactiveTab}`
               }
             >
-              <MapPin size={15} strokeWidth={2} />
+              <MapPin size={16} strokeWidth={2} />
               შიდა ტურები
             </NavLink>
           </nav>
+          
+          {/* Блок для выравнивания (чтобы меню было по центру) */}
+          <div className="w-[180px]"></div>
         </Header>
 
         <Content style={{ padding: "32px", flex: 1 }}>

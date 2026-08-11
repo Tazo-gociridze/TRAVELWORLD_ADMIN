@@ -38,7 +38,6 @@ const ToursAdminPanel = () => {
         style={{ margin: "16px 0" }}
         items={[{ title: "Travel World" }, { title: "Tours" }]}
       />
-      <h1>ajksdhkajshdasdas</h1>
       <div
         style={{
           padding: 24,
